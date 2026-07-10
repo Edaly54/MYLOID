@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+
+<head>
+    <link rel="stylesheet" href="css/game.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MyLoid</title>
+
+</head>
+
+
+<body>
+
+<h1 class="titulo-game">ESCOLHA SEU CANTOR</h1>
+
+<div class="grid-cantores">
+
+    <button class="card-cantor" onclick="abrirAkita()">
+        <img src="imagens/akitaneru.png" alt="Akita Neru">
+        <p>Akita Neru</p>
+    </button>
+
+    <button class="card-cantor" onclick="abrirHaku()">
+        <img src="imagens/yowanehaku.png" alt="Yowane Haku">
+        <p>Yowane Haku</p>
+    </button>
+
+    <button class="card-cantor" onclick="abrirTeto()">
+        <img src="imagens/kasaneteto.png" alt="Kasane Teto">
+        <p>Kasane Teto</p>
+    </button>
+
+    <button class="card-cantor" onclick="abrirGumi()">
+        <img src="imagens/megpoidgumi.png" alt="Megpoid Gumi">
+        <p>Megpoid Gumi</p>
+    </button>
+
+    <button class="card-cantor" onclick="abrirLen()">
+        <img src="imagens/kagaminelen.png" alt="Kagamine Len">
+        <p>Kagamine Len</p>
+    </button>
+
+    <button class="card-cantor" onclick="abrirMeiko()">
+        <img src="imagens/meiko.png" alt="Meiko">
+        <p>Meiko</p>
+    </button>
+
+    <button class="card-cantor" onclick="abrirKaito()">
+        <img src="imagens/kaito.png" alt="Kaito">
+        <p>Kaito</p>
+    </button>
+
+    <button class="card-cantor" onclick="abrirMiku()">
+        <img src="imagens/hatsunemiku.png" alt="Hatsune Miku">
+        <p>Hatsune Miku</p>
+    </button>
+
+    <button class="card-cantor" onclick="abrirLuka()">
+        <img src="imagens/megurineluka.png" alt="Megurine Luka">
+        <p>Megurine Luka</p>
+    </button>
+
+    <button class="card-cantor" onclick="abrirRin()">
+        <img src="imagens/kagaminerin.png" alt="Kagamine Rin">
+        <p>Kagamine Rin</p>
+    </button>
+
+</div>
+
+<audio id="musicaLobby" loop>
+    <source src="audios/primeiroaudio.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-toggle" onclick="toggleMusica()">
+    ON/OFF 🎼
+</button>
+
+<div class="navegacao">
+
+   <div class="navegacao">
+
+    <button class="nav-btn seta-esquerda" onclick="voltarLobby()">
+        ⬅
+    </button>
+
+    </div>
+
+</div>
+
+<script src="js/game.js"></script>
+
+
+
+</body>
+
+
+</html>
+

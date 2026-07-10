@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Akita Neru</title>
+
+    <link rel="stylesheet" href="css/akitaneru.css">
+
+</head>
+
+<body>
+
+    <!-- ÁREA PRINCIPAL -->
+    <div class="game-area">
+
+        <!-- VÍDEO -->
+        <div class="video-container">
+
+            <div id="player"></div>
+
+        </div>
+
+        <!-- MENU -->
+        <div class="menu-inicial" id="menuInicial">
+
+            <button class="voltar-btn" onclick="voltarGame()">
+                ⬅ VOLTAR
+            </button>
+
+            <button class="play-btn" onclick="iniciarJogo()">
+                PLAY
+            </button>
+
+        </div>
+
+        <!-- CONTADOR -->
+        <div class="contador" id="contador">
+            5
+        </div>
+
+    </div>
+
+    <!-- BOTÕES FIXOS -->
+    <button class="pause-btn" onclick="pausarJogo()">
+        PAUSE (P)
+    </button>
+
+    <button class="desistir-btn" onclick="desistirJogo()">
+        ESCAPE (E)
+    </button>
+
+    <!-- PISTA -->
+    <div class="pista" id="pista">
+
+        <!-- COLUNA D -->
+        <div class="lane">
+
+            <div class="linha-hit"></div>
+
+            <div class="tecla-base">
+                D
+            </div>
+
+        </div>
+
+        <!-- COLUNA F -->
+        <div class="lane">
+
+            <div class="linha-hit"></div>
+
+            <div class="tecla-base">
+                F
+            </div>
+
+        </div>
+
+        <!-- COLUNA J -->
+        <div class="lane">
+
+            <div class="linha-hit"></div>
+
+            <div class="tecla-base">
+                J
+            </div>
+
+        </div>
+
+        <!-- COLUNA K -->
+        <div class="lane">
+
+            <div class="linha-hit"></div>
+
+            <div class="tecla-base">
+                K
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- COMBO -->
+    <div class="combo" id="combo">
+        COMBO: 0
+    </div>
+
+    <!-- TELA FINAL -->
+    <div class="mensagem-final" id="mensagemFinal">
+
+        <div class="painel-final">
+
+            <h1 id="textoFinal"></h1>
+
+            <button class="final-btn" onclick="voltarGame()">
+                VOLTAR AO MENU
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- API YOUTUBE -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+
+    <!-- JS -->
+    <script src="js/akitaneru.js"></script>
+
+</body>
+
+</html>

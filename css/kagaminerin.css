@@ -1,0 +1,605 @@
+*{
+    box-sizing: border-box;
+}
+
+html,
+body{
+    width: 100%;
+    height: 100%;
+}
+
+body{
+
+    margin: 0;
+
+    position: relative;
+
+    min-height: 100vh;
+
+    background-image: url("../imagens/segundobackground.png");
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    overflow-x: hidden;
+
+    overflow-y: auto;
+
+    font-family: Arial, sans-serif;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+/* ===================================== */
+/* ============= ÁREA CENTRAL ========== */
+/* ===================================== */
+
+.game-area{
+
+    width: 100%;
+
+    max-width: 1400px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 25px;
+
+    padding: 20px;
+}
+
+/* ===================================== */
+/* ================ VÍDEO ============== */
+/* ===================================== */
+
+.video-container{
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: center;
+}
+
+#player{
+
+    width: min(90vw, 720px);
+
+    height: min(50vw, 425px);
+
+    max-height: 425px;
+
+    border: 3px solid #00d9ff;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    box-shadow:
+    0 0 20px #00d9ff,
+    0 0 40px #ff00ff;
+
+    filter: brightness(60%);
+
+}
+
+#player iframe{
+
+    width: 100% !important;
+
+    height: 100% !important;
+
+    border-radius: 20px;
+}
+
+/* ===================================== */
+/* ================ BOTÕES ============= */
+/* ===================================== */
+
+.menu-inicial{
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+}
+
+.play-btn{
+
+    width: clamp(180px, 28vw, 260px);
+
+    height: clamp(65px, 10vw, 90px);
+
+    border: none;
+
+    border-radius: 20px;
+
+    cursor: pointer;
+
+    font-size: clamp(28px, 4vw, 45px);
+
+    font-weight: bold;
+
+    color: white;
+
+    background: linear-gradient(45deg, #fffb00, #fffb00);
+
+    box-shadow:
+    0 0 20px #fffb00,
+    0 0 40px #fffb00,
+    0 0 80px #fffb00;
+
+    transition: 0.25s;
+}
+
+.play-btn:hover{
+
+    transform: scale(1.08);
+}
+
+/* ===================================== */
+/* ================ CONTADOR =========== */
+/* ===================================== */
+
+.contador{
+
+    position: fixed;
+
+    font-size: clamp(70px, 12vw, 120px);
+
+    font-weight: bold;
+
+    color: white;
+
+    text-shadow:
+    0 0 20px #d9ff01,
+    0 0 40px #ff00ff;
+
+    display: none;
+
+    z-index: 9999;
+}
+
+/* ===================================== */
+/* ================= PISTA ============= */
+/* ===================================== */
+
+.pista{
+
+    position: fixed;
+
+    bottom: 0;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: min(92vw, 520px);
+
+    height: min(70vh, 650px);
+
+    display: none;
+
+    justify-content: space-between;
+
+    z-index: 50;
+}
+
+/* ===================================== */
+/* ================ COLUNAS ============ */
+/* ===================================== */
+
+.lane{
+
+    width: 23%;
+
+    height: 100%;
+
+    position: relative;
+
+    border-left: 2px solid rgba(255,255,255,0.15);
+
+    border-right: 2px solid rgba(255,255,255,0.15);
+}
+
+/* ===================================== */
+/* =============== LINHA HIT =========== */
+/* ===================================== */
+
+.linha-hit{
+
+    position: absolute;
+
+    bottom: 90px;
+
+    width: 100%;
+
+    height: 18px;
+
+    border-radius: 20px;
+
+    background: #393937;
+
+    box-shadow:
+    0 0 10px #393937,
+    0 0 30px #393937,
+    0 0 50px rgba(58, 58, 56, 0.8);
+
+    z-index: 5;
+}
+
+/* ===================================== */
+/* ================ TECLAS ============= */
+/* ===================================== */
+
+.tecla-base{
+
+    position: absolute;
+
+    bottom: 20px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: clamp(55px, 8vw, 85px);
+
+    height: clamp(55px, 8vw, 85px);
+
+    border-radius: 50%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: clamp(20px, 3vw, 35px);
+
+    font-weight: bold;
+
+    color: white;
+
+   background: rgba(255,255,255,0.08);
+
+border: none;
+
+box-shadow: none;
+
+}
+
+/* D */
+.lane:nth-child(1) .tecla-base{
+      background: rgba(252, 109, 0, 0.872);
+    box-shadow:
+    0 0 15px #fc6d00,
+    0 0 35px #fc6d00;
+}
+
+/* F */
+.lane:nth-child(2) .tecla-base{
+    background: rgba(255,20,147,0.60);
+    box-shadow:
+    0 0 15px #ff1493,
+    0 0 35px #ff1493;
+}
+
+/* J */
+.lane:nth-child(3) .tecla-base{
+    background: rgba(0,217,255,0.60);
+    box-shadow:
+    0 0 15px #00d9ff,
+    0 0 35px #00d9ff;
+}
+
+/* K */
+.lane:nth-child(4) .tecla-base{
+    background: rgba(255,215,0,0.60);
+    box-shadow:
+    0 0 15px #ffd700,
+    0 0 35px #ffd700;
+}
+
+/* ===================================== */
+/* ================= NOTAS ============= */
+/* ===================================== */
+
+.nota{
+
+    position: absolute;
+
+    top: -80px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: clamp(45px, 6vw, 70px);
+
+    height: clamp(45px, 6vw, 70px);
+
+    border-radius: 50%;
+
+    animation: cair 1.25s linear forwards;
+}
+
+/* D */
+.lane:nth-child(1) .nota{
+    background: rgba(252, 109, 0, 0.872);
+    border: 3px solid #fc6d00;
+    box-shadow: 0 0 15px #fc6d00;
+}
+
+/* F */
+.lane:nth-child(2) .nota{
+    background: rgba(255,20,147,0.70);
+    border: 3px solid #ff1493;
+    box-shadow: 0 0 15px #ff1493;
+}
+
+/* J */
+.lane:nth-child(3) .nota{
+    background: rgba(0,217,255,0.70);
+    border: 3px solid #00d9ff;
+    box-shadow: 0 0 15px #00d9ff;
+}
+
+/* K */
+.lane:nth-child(4) .nota{
+    background: rgba(255,215,0,0.70);
+    border: 3px solid #ffd700;
+    box-shadow: 0 0 15px #ffd700;
+}
+
+/* ===================================== */
+/* =============== ANIMAÇÃO ============ */
+/* ===================================== */
+
+@keyframes cair{
+
+    from{
+
+        top: -80px;
+    }
+
+    to{
+
+        top: calc(100% - 130px);
+    }
+}
+
+/* ===================================== */
+/* ================= COMBO ============= */
+/* ===================================== */
+
+.combo{
+
+    display: none;
+
+    position: fixed;
+
+    top: 15px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: clamp(24px, 4vw, 40px);
+
+    font-weight: bold;
+
+    color: white;
+
+    text-shadow:
+    0 0 10px #00ff88,
+    0 0 25px #00ff88,
+    0 0 50px #00ff88;
+
+    z-index: 100;
+}
+
+/* ===================================== */
+/* ============ BOTÕES GERAIS ========== */
+/* ===================================== */
+
+.voltar-btn,
+.desistir-btn,
+.pause-btn,
+.final-btn{
+
+    border: none;
+
+    border-radius: 14px;
+
+    padding: 12px 18px;
+
+    cursor: pointer;
+
+    font-size: clamp(12px, 2vw, 18px);
+
+    font-weight: bold;
+
+    color: white;
+
+    background: rgba(0,0,0,0.45);
+
+    border: 2px solid #00d9ff;
+
+    box-shadow:
+    0 0 12px #00d9ff,
+    0 0 25px #ff00ff;
+
+    transition: 0.25s;
+}
+
+/* ===================================== */
+/* ===== BOTÕES PAUSE E ESCAPE ========= */
+/* ===================================== */
+
+.pause-btn,
+.desistir-btn{
+
+    position: fixed;
+
+    left: 15px;
+
+    width: 130px;
+
+    height: 45px;
+
+    z-index: 9999;
+
+    display: none;
+}
+
+/* PAUSE */
+
+.pause-btn{
+
+    top: 50%;
+
+    transform: translateY(-120%);
+
+    border-color: #00d9ff;
+}
+
+/* ESCAPE */
+
+.desistir-btn{
+
+    top: 50%;
+
+    transform: translateY(20%);
+
+    border-color: #ff3c3c;
+
+    font-size: 13px;
+}
+
+/* ===================================== */
+/* ================= FINAL ============= */
+/* ===================================== */
+
+.mensagem-final{
+
+    position: fixed;
+
+    inset: 0;
+
+    display: none;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background: rgba(0,0,0,0.75);
+
+    z-index: 9999;
+
+    padding: 20px;
+}
+
+.painel-final{
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 25px;
+
+    text-align: center;
+}
+
+#textoFinal{
+
+    font-size: clamp(26px, 4vw, 55px);
+
+    font-weight: bold;
+
+    color: #d9ff00;
+
+    max-width: 900px;
+
+    padding: 20px;
+
+    text-shadow:
+    0 0 10px #d9ff00,
+    0 0 25px #d9ff00,
+    0 0 50px #d9ff00;
+}
+
+/* ===================================== */
+/* ============== RESPONSIVO =========== */
+/* ===================================== */
+
+@media (max-width: 768px){
+
+    .game-area{
+
+        gap: 18px;
+    }
+
+    .menu-inicial{
+
+        flex-direction: column;
+    }
+
+    .pista{
+
+        height: 62vh;
+    }
+
+    .pause-btn,
+    .desistir-btn{
+
+        width: 105px;
+
+        font-size: 12px;
+
+        left: 10px;
+    }
+}
+
+@media (max-width: 480px){
+
+    .pista{
+
+        width: 98vw;
+    }
+
+    .linha-hit{
+
+        bottom: 75px;
+    }
+
+    .tecla-base{
+
+        bottom: 10px;
+    }
+}
+
+/* ===================================== */
+/* ================ ESCONDER =========== */
+/* ===================================== */
+
+.sumir{
+
+    display: none !important;
+}

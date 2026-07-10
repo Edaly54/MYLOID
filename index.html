@@ -1,0 +1,138 @@
+<!-- --------------------------------------------------------------------------------------------------------- -->
+
+<!-- ANOTAÇÕES -->
+
+  <!-- ATALHOS: -->
+  <!-- ! (no vscode disponibiliza um formato de codificação html) -->
+  <!-- F5 (abre o código em um navegador) -->
+  <!-- Control + " (abre e fecha o terminal) -->
+  <!-- cls (limpa a tela do terminal) -->
+   <!-- <br> -- <br> = quebra de linha -->
+
+
+<!-- TAGS QUE PRECISAM FECHAR: -->
+<!-- <h1></h1> -->
+<!-- <body></body> -->
+<!-- <html></html> -->
+
+
+<!-- TAGS QUE NÃO PRECISAM FECHAR -->
+
+<!-- <img> -->
+<!-- <br> -->
+<!-- <meta> -->
+
+
+<!-- HIERARQUIA DE TÍTULOS -->
+
+<!-- h1 = título principal -->
+<!-- h2 = seção -->
+<!-- h3 = subtítulo -->
+<!-- h4/h5/h6 = textos menores -->
+
+
+<!-- IMPORTANTE: -->
+<!-- Sempre feche as tags que precisam ser fechadas -->
+<!-- a ordem dos componentes importa  (lido de cima para baixo) -->
+<!-- mantenha-o organizado, crie arquivos(files) e pastas(folders) com nomes intuitivos e fáceis para necessidades diferentes -->
+
+
+<!--  COMO ESTOU ORGANIZANDO O CÓDIGO: -->
+<!-- HTML -->
+<!-- cria a estrutura/conteúdo do site -->
+
+<!-- CSS -->
+<!-- cuida da aparência/visual -->
+
+<!-- JavaScript -->
+<!-- cria interação, animações e funcionalidades(usando mais como front-end) -->
+
+<!-- Python -->
+<!-- trabalha no back-end/sistemas internos (usando mais como back-end) -->
+
+
+<!-- --------------------------------------------------------------------------------------------------------- -->
+
+
+<!-- --------------------------------------------------------------------------------------------------------- -->
+
+<!DOCTYPE html>  <!-- Diz ao navegador que o site usa HTML5 -->
+
+<!-- html aberto -->
+<html lang="pt-br"> <!-- também tá definindo o idioma do código -->
+
+
+<!-- --------------------------------------------------------------------------------------------------------- -->
+<!-- head aberto -->
+
+<head> <!-- <head> = cabeça/configurações (o que a gente não vê do site) -->
+    <link rel="stylesheet" href="css/style.css"> <!-- Carrega o arquivo CSS para a aparência do site -->
+    <meta charset="UTF-8"> <!-- permite acentos e caracteres especiais -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adapte o site ao tamanho da tela dos dispositivos -->
+    <title>MyLoid</title> <!-- Define o título da página que aparece na aba do navegador --> 
+
+</head> 
+
+<!-- head fechado -->
+<!-- --------------------------------------------------------------------------------------------------------- -->
+
+
+<!-- --------------------------------------------------------------------------------------------------------- -->
+<!-- body aberto -->
+
+<body> <!-- <body> = corpo do site (o que a gente vê do site) -->
+
+    <div class="lobby"> <!-- div para organizar o lobby-->
+
+        <div class="fullscreen-tip">
+       <h4>Por favor, Jogue no F11 >.< ❤️</h4> 
+        </div>
+
+    <h1 class="titulo">MyLoid</h1> <!-- título principal -->
+
+    <button class="start-btn" onclick="startGame()"> <!-- cria um botão na tela e quando clicar, chama uma função chamada startGame -->
+            START
+    </button>
+
+    
+
+    <div class="music-player">
+
+   <button class="music-btn" onclick="toggleMusica()">
+   Ouça música com a Miku
+   </button>
+
+    </div>
+
+    <p class="aviso"> <!-- Aviso sobre direitos autorais -->
+    
+    Aviso: Este site é um FanProject, desenvolvido principalmente para estudos, o objetivo é fazer algo divertido.<br>
+    Todos os direitos autorais das músicas e dos persoangens utilizados pertencem aos seus respectivos criadores.
+    </p>
+
+    </div>
+
+    <div class="navegacao">
+
+    <div class="navegacao">
+
+
+    </div>
+
+    </div>
+
+    <audio id="musicaLobby" loop>
+    <source src="audios/primeiroaudio.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="js/script.js"></script> <!-- Carrega o arquivo JavaScript para a lógica do lobby -->
+
+</body>
+
+<!-- body fechado -->
+<!-- --------------------------------------------------------------------------------------------------------- -->
+
+
+</html>
+<!-- html fechado -->
+
